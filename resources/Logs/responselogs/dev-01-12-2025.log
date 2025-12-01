@@ -1,0 +1,20 @@
+{
+  message: ': ---- :warning : ---- : Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version : ---- : warning message : ---- : undefined : ---- :',
+  level: 'error',
+  timestamp: '2025-12-01T07:07:14.958Z'
+}
+{
+  message: ': ---- :warning : ---- : Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version : ---- : warning message : ---- : undefined : ---- :',
+  level: 'error',
+  timestamp: '2025-12-01T07:07:14.959Z'
+}
+{
+  message: 'service listening on http://localhost:9000 with dev Environment!',
+  level: 'info',
+  timestamp: '2025-12-01T07:07:14.960Z'
+}
+{
+  message: 'Mongo Database has been connected.',
+  level: 'info',
+  timestamp: '2025-12-01T07:07:15.030Z'
+}

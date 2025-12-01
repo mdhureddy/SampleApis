@@ -1,0 +1,37 @@
+{
+    "users_data":{
+        "host_url": "http://localhost:9000",
+        "port":9000
+    },
+    "mongo":{
+        "name":"",
+        "password":"",
+        "host":"localhost:27017",
+        "db_name":"real-project"
+    },
+    "app_version":"1.0",
+    "swagger_host_url":"localhost:9000",
+    "SWAGGER_AUTH": {"":""},
+    "google_api": {
+      "client_id": "",
+      "client_secrets": "",
+      "redirect_url": "http://localhost:9000/google/callback"
+    },
+    "SECRET_KEY":"",
+    "ADMIN_SECRET_KEY":"",
+    "faceboo_api":{
+        "secret_key":"",
+        "app_id":"",
+        "redirect_url":"http://localhost:9000/facebook/callback"
+    },
+    "sand_grid_email": {
+        "apiKey": "",
+        "projectName": "Testing Project By Madhu",
+        "fromEmail": ""
+    },
+    "git_hub":{
+        "client_id":"",
+        "secret_key":""
+    }
+
+}

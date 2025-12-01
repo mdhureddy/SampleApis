@@ -1,0 +1,465 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "app_version": "1.0",
+    "title": "All Concept`s",
+    "description": "Documentation",
+    "version": "1.0.0"
+  },
+  "host": "localhost:9000",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "User",
+      "description": "User Endpoints",
+      "summary": "Secured"
+    }
+  ],
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "securityDefinitions": {
+    "AccessToken": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "x-access-token",
+      "description": "Please provide the valid access token, if you dont have please login and get the token as response!"
+    }
+  },
+  "consumes": [
+    "application/json",
+    "application/x-www-form-urlencoded"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/user/user-register": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Register a new user",
+        "description": "This route registers a new user with name, email, password, and username.",
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "description": "User registration details",
+            "schema": {
+              "$ref": "#/definitions/UserDetails"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/v1/user/user-login": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Login Details",
+        "description": "This route allows login using either email or username along with password.",
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "description": "Login with email/username and password",
+            "schema": {
+              "$ref": "#/definitions/UserLoginDetails"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/v1/user/get-user-details/{id}": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Get User Details",
+        "description": "This route is for fetching authenticated user details.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The ID of the user to get",
+            "example": "64fa6d2b1234567890abcdef"
+          },
+          {
+            "name": "x-access-token",
+            "in": "header",
+            "required": true,
+            "description": "JWT access token for authentication",
+            "type": "string",
+            "example": "your-jwt-token-here"
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/user/delete-user-details": {
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Delete User Details",
+        "description": "This route is for deleting user details.",
+        "parameters": [
+          {
+            "name": "x-access-token",
+            "in": "header",
+            "required": true,
+            "description": "JWT access token",
+            "type": "string",
+            "example": "your-jwt-token-here"
+          },
+          {
+            "name": "id",
+            "in": "body",
+            "required": true,
+            "description": "The ID of the user to delete",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "example": "64fa6d2b1234567890abcdef"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/user/user-forgot-password": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "User Forgot Password",
+        "description": "This route is used when a user forgets their password. It sends an OTP to the registered email.",
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "description": "Email of the user to receive the OTP",
+            "schema": {
+              "$ref": "#/definitions/UserForgetPassword"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/v1/user/user-verify-otp": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Set User Password",
+        "description": "This route allows a user to set a new password (used in the forget password flow).",
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "description": "User email, OTP, and new password",
+            "schema": {
+              "$ref": "#/definitions/UserSetPassword"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/v1/user/user-reset-password": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Reset Password",
+        "description": "This route allows a logged-in user to reset their password.",
+        "parameters": [
+          {
+            "name": "x-access-token",
+            "in": "header",
+            "required": true,
+            "description": "JWT access token",
+            "type": "string",
+            "example": "your-jwt-token-here"
+          },
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "description": "Request body containing old password, new password, and confirm password",
+            "schema": {
+              "$ref": "#/definitions/UserResetPassword"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/social/google": {
+      "post": {
+        "tags": [
+          "Social"
+        ],
+        "description": "This route for user google register or login.",
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "description": "User google data",
+            "schema": {
+              "$ref": "#/definitions/UserGoogleSocial"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/v1/social/github/callback": {
+      "get": {
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/v1/social/facebook": {
+      "post": {
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/v1/admin/admin-login": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Admin Details",
+        "description": "This route allows login using email and password.",
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "description": "Login with email and password",
+            "schema": {
+              "$ref": "#/definitions/AdminLoginDetails"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/v1/admin/get-all-users": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Admin Get All users Details",
+        "description": "This route allows to get all users details by admin",
+        "parameters": [
+          {
+            "name": "x-access-token",
+            "in": "header",
+            "required": true,
+            "description": "JWT access token for authentication to get all users details",
+            "type": "string",
+            "example": "your-jwt-token-here"
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "UserDetails": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "John Doe"
+        },
+        "email": {
+          "type": "string",
+          "example": "john@example.com"
+        },
+        "password": {
+          "type": "string",
+          "example": "secret123"
+        },
+        "username": {
+          "type": "string",
+          "example": "johndoe"
+        }
+      }
+    },
+    "UserGoogleSocial": {
+      "type": "object",
+      "properties": {
+        "_id": {
+          "type": "string",
+          "example": "64fa6d2b1234567890abcdef"
+        },
+        "name": {
+          "type": "string",
+          "example": "John Doe"
+        },
+        "email": {
+          "type": "string",
+          "example": "john@example.com"
+        },
+        "user_profile": {
+          "type": "string",
+          "example": "https://example.com/profile.jpg"
+        },
+        "loginType": {
+          "type": "string",
+          "example": "google"
+        },
+        "google_key": {
+          "type": "string",
+          "example": "google-oauth-sub"
+        },
+        "isPasswordSet": {
+          "type": "boolean",
+          "example": false
+        },
+        "createdAt": {
+          "type": "string",
+          "example": "2025-09-11T00:00:00Z"
+        }
+      }
+    },
+    "UserLoginDetails": {
+      "type": "object",
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "example": "john@example.com or johndoe"
+        },
+        "password": {
+          "type": "string",
+          "example": "secret123"
+        }
+      }
+    },
+    "UserForgetPassword": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "example": "example@gmail.com"
+        }
+      }
+    },
+    "UserSetPassword": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "example": "example@gmail.com"
+        },
+        "otp": {
+          "type": "string",
+          "example": "236456"
+        },
+        "newPassword": {
+          "type": "string",
+          "example": "example123"
+        }
+      }
+    },
+    "UserResetPassword": {
+      "type": "object",
+      "properties": {
+        "oldPassword": {
+          "type": "string",
+          "example": ""
+        },
+        "newPassword": {
+          "type": "string",
+          "example": ""
+        },
+        "conformPassword": {
+          "type": "string",
+          "example": ""
+        }
+      }
+    },
+    "AdminLoginDetails": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "example": "admin@gmail.com"
+        },
+        "password": {
+          "type": "string",
+          "example": "admin123"
+        }
+      }
+    }
+  }
+}
